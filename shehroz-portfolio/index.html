@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shehroz Mughal — Senior UI/UX Designer</title>
+<meta name="description" content="Senior UI/UX Designer with 6+ years of experience crafting intuitive, scalable web and mobile experiences across SaaS, fintech, telecom, and enterprise platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a17;
+    --ink-muted: #5a5a54;
+    --ink-faint: #8e8d85;
+    --paper: #f4f1ea;
+    --paper-warm: #ece8de;
+    --paper-deep: #ddd7c8;
+    --cream: #faf8f3;
+    --accent: #d34a1d;
+    --accent-soft: #f0d0c2;
+    --line: rgba(26,26,23,0.10);
+    --line-strong: rgba(26,26,23,0.22);
+    --line-bold: rgba(26,26,23,0.5);
+
+    --display: 'Fraunces', Georgia, serif;
+    --sans: 'Inter Tight', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+    mix-blend-mode: multiply;
+  }
+
+  ::selection { background: var(--accent); color: var(--cream); }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 1.5rem; left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(244,241,234,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-mark {
+    font-family: var(--display);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent); }
+  .nav-cta .dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 3px rgba(74,222,128,0.25); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 9rem 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1500px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--cream);
+  }
+
+  .hero-eyebrow span.tag-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(3.5rem, 8.5vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .hero h1 .italic {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+
+  .hero h1 .underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .underline::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 0.12em;
+    height: 0.08em;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: drawLine 1.2s 0.6s ease-out forwards;
+  }
+  @keyframes drawLine { to { transform: scaleX(1); } }
+
+  .hero-meta {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .hero-availability {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .meta-value {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero-tagline {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    font-weight: 300;
+    max-width: 36ch;
+  }
+
+  /* Hero right */
+  .hero-image-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-width: 480px;
+    justify-self: end;
+  }
+
+  .hero-image-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -16px -16px 16px 16px;
+    border: 1px solid var(--line-strong);
+    z-index: 0;
+  }
+
+  .hero-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--paper-warm);
+    filter: contrast(1.02) saturate(0.95);
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+  }
+
+  .hero-image-label {
+    position: absolute;
+    bottom: -3rem;
+    right: 0;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  /* Hero floating elements */
+  .hero-badge {
+    position: absolute;
+    z-index: 3;
+    background: var(--cream);
+    border: 1px solid var(--line-strong);
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 6px 30px rgba(26,26,23,0.08);
+  }
+
+  .hero-badge.top { top: 8%; left: -1.5rem; animation: float 6s ease-in-out infinite; }
+  .hero-badge.bottom { bottom: 18%; right: -1rem; animation: float 7s ease-in-out infinite 1.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-badge-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 14px;
+    font-family: var(--display);
+  }
+
+  .hero-badge-text { font-size: 0.78rem; line-height: 1.2; }
+  .hero-badge-text strong { font-weight: 600; display: block; font-size: 0.85rem; }
+  .hero-badge-text span { font-size: 0.7rem; color: var(--ink-faint); }
+
+  /* Marquee */
+  .marquee {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1.25rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    animation: scroll 40s linear infinite;
+    padding-right: 2.5rem;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .marquee-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 7rem 2.5rem; position: relative; }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    min-width: 4rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-left: auto;
+  }
+
+  .section-title .italic { font-style: italic; color: var(--accent); }
+
+  /* ─── ABOUT INTRO ─── */
+  #intro {
+    background: var(--paper);
+  }
+
+  .intro-layout {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .intro-side {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .intro-bigtext {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    line-height: 1.35;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .intro-bigtext .accent {
+    background: linear-gradient(180deg, transparent 60%, var(--accent-soft) 60%);
+    padding: 0 0.15em;
+  }
+
+  .intro-bigtext .italic {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .intro-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .intro-stat {
+    padding: 1.5rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2.75rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .stat-num .accent-plus { color: var(--accent); font-style: italic; }
+
+  .stat-desc {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── CLIENTS / COMPANIES ─── */
+  #clients {
+    background: var(--cream);
+    padding: 4rem 2.5rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .clients-strip {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .clients-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .clients-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .clients-list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .client-cell {
+    padding: 1.75rem 1rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--ink);
+    font-style: italic;
+    transition: background 0.2s;
+  }
+
+  .client-cell:hover { background: var(--paper-warm); }
+
+  /* ─── WORK / PROJECTS ─── */
+  #work { background: var(--paper); }
+
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    padding: 5rem 0;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+
+  .project-row:last-child { border-bottom: 1px solid var(--line); }
+
+  .project-row.reverse {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-row.reverse .project-info { order: 2; }
+  .project-row.reverse .project-visual { order: 1; }
+
+  .project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .project-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .project-meta-row .dot {
+    width: 4px; height: 4px;
+    background: var(--ink-faint);
+    border-radius: 50%;
+  }
+
+  .project-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .project-title .italic { font-style: italic; color: var(--accent); }
+
+  .project-blurb {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 50ch;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-muted);
+    border-radius: 999px;
+    background: var(--cream);
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    width: max-content;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--ink);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .project-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .project-link svg { transition: transform 0.25s; }
+  .project-link:hover svg { transform: translate(4px, -4px); }
+
+  /* Project visuals */
+  .project-visual {
+    position: relative;
+  }
+
+  .visual-web {
+    background: var(--paper-deep);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 30px 60px -30px rgba(26,26,23,0.25), 0 12px 24px -12px rgba(26,26,23,0.15);
+    position: relative;
+  }
+
+  .visual-web img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .visual-mobile-stack {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .phone-frame {
+    background: #111;
+    border-radius: 28px;
+    padding: 8px;
+    box-shadow: 0 20px 50px -10px rgba(26,26,23,0.25);
+    aspect-ratio: 9 / 19;
+    height: 100%;
+    max-height: 480px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .phone-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 22px;
+    display: block;
+  }
+
+  .phone-frame.front { z-index: 2; transform: translateY(-10px); }
+  .phone-frame.back { z-index: 1; transform: translateY(15px) scale(0.93); opacity: 0.92; }
+
+  /* ─── CASE STUDIES (single project) ─── */
+  .case-study {
+    padding: 6rem 2.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--cream);
+  }
+
+  .case-study.alt { background: var(--paper); }
+
+  .case-container { max-width: 1400px; margin: 0 auto; }
+
+  .case-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .case-eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .case-title {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .case-title .italic { font-style: italic; color: var(--accent); }
+
+  .case-desc {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    max-width: 52ch;
+  }
+
+  .case-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .case-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .case-meta-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .case-meta-value {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Case study images */
+  .case-images {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .case-images.cols-1 { grid-template-columns: 1fr; }
+  .case-images.cols-2 { grid-template-columns: 1fr 1fr; }
+  .case-images.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .case-images.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .case-images.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+  .image-frame {
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px -16px rgba(26,26,23,0.2);
+  }
+
+  .image-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .image-frame.web {
+    aspect-ratio: 16 / 10;
+  }
+  .image-frame.web img {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .image-frame.mobile {
+    background: #111;
+    border-radius: 22px;
+    padding: 6px;
+    aspect-ratio: 9 / 19;
+    border: none;
+  }
+  .image-frame.mobile img {
+    border-radius: 16px;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .image-caption {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    margin-top: 0.75rem;
+    letter-spacing: 0.06em;
+    text-align: left;
+  }
+
+  /* Case impact callout */
+  .case-impact {
+    margin: 3rem 0;
+    padding: 2.5rem 3rem;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 16px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .case-impact-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent-soft);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .case-impact-quote {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  .case-impact-quote .accent { color: var(--accent-soft); }
+
+  .case-impact-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .impact-stat-num {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--cream);
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .impact-stat-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: rgba(250,248,243,0.55);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  .case-sub-section {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .case-sub-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .case-sub-title {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .case-sub-title .italic { font-style: italic; color: var(--accent); }
+
+  .case-sub-desc {
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    max-width: 60ch;
+    margin-bottom: 2rem;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--paper-warm); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .service-card {
+    padding: 2.5rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-warm);
+    transition: background 0.25s;
+    position: relative;
+  }
+
+  .service-card:hover { background: var(--cream); }
+
+  .service-number {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .service-number::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .service-title {
+    font-family: var(--display);
+    font-size: 1.65rem;
+    line-height: 1.2;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    letter-spacing: -0.015em;
+  }
+
+  .service-title .italic { font-style: italic; color: var(--accent); }
+
+  .service-desc {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .service-deliverables {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .service-deliverables li {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    padding: 0.3rem 0.65rem;
+    background: var(--cream);
+    color: var(--ink-muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── PROCESS ─── */
+  #process { background: var(--paper); }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line-strong);
+    margin-top: 2rem;
+    position: relative;
+  }
+
+  .process-grid::after {
+    content: '';
+    position: absolute;
+    top: 4.5rem; left: 0; right: 0;
+    height: 1px;
+    border-top: 1px dashed var(--line-strong);
+    z-index: 0;
+  }
+
+  .process-step {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--line);
+    background: var(--paper);
+    position: relative;
+    z-index: 1;
+  }
+
+  .process-step:last-child { border-right: none; }
+
+  .process-num {
+    font-family: var(--display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ink-faint);
+    line-height: 1;
+    font-style: italic;
+    margin-bottom: 1rem;
+    display: inline-block;
+    background: var(--paper);
+    padding-right: 0.75rem;
+  }
+
+  .process-num .accent { color: var(--accent); }
+
+  .process-step-title {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+
+  .process-step-desc {
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── EXPERIENCE / TIMELINE ─── */
+  #experience { background: var(--cream); }
+
+  .experience-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .experience-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.5fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+    transition: padding-left 0.3s;
+  }
+
+  .experience-row:hover { padding-left: 1.5rem; }
+
+  .experience-period {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .experience-period .current {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .experience-role {
+    font-family: var(--display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.015em;
+  }
+
+  .experience-role .italic { font-style: italic; color: var(--accent); }
+
+  .experience-company {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .experience-desc {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .experience-tags {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .experience-tags span {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    padding: 0.25rem 0.55rem;
+    background: var(--paper-warm);
+    color: var(--ink-muted);
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Skills + Tools */
+  .skills-tools {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  .st-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1.5rem;
+  }
+
+  .st-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .st-list span {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--ink);
+    padding: 0.45rem 0.85rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  /* Education + Certs */
+  .edu-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.5fr;
+    gap: 3rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .edu-row:last-of-type { border-bottom: 1px solid var(--line); }
+
+  .edu-title {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .edu-desc {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  /* ─── FOOTER / CONTACT ─── */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 7rem 2.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--cream);
+    opacity: 0.1;
+  }
+
+  .footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-mega {
+    font-family: var(--display);
+    font-size: clamp(3.5rem, 9vw, 9rem);
+    font-weight: 300;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    margin-bottom: 4rem;
+  }
+
+  .footer-mega .italic { font-style: italic; color: var(--accent); }
+
+  .footer-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(250,248,243,0.15);
+    align-items: start;
+  }
+
+  .footer-intro {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: rgba(250,248,243,0.85);
+    font-weight: 300;
+    max-width: 36ch;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(250,248,243,0.12);
+    text-decoration: none;
+    color: var(--cream);
+    transition: padding-left 0.25s;
+  }
+
+  .contact-row:hover {
+    padding-left: 1rem;
+  }
+  .contact-row:hover .contact-value { color: var(--accent-soft); }
+  .contact-row:hover .contact-arrow { transform: translate(4px, -4px); color: var(--accent-soft); }
+
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: rgba(250,248,243,0.4);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    min-width: 5rem;
+  }
+
+  .contact-value {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--cream);
+    flex: 1;
+    transition: color 0.2s;
+  }
+
+  .contact-arrow {
+    color: rgba(250,248,243,0.5);
+    transition: transform 0.25s, color 0.2s;
+  }
+
+  .footer-bottom {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(250,248,243,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: rgba(250,248,243,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-credit {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    color: rgba(250,248,243,0.4);
+    font-style: italic;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { top: 1rem; padding: 0.4rem 0.4rem 0.4rem 1rem; gap: 0.75rem; }
+    .nav-links { display: none; }
+    .nav-mark { font-size: 0.9rem; }
+
+    .hero { grid-template-columns: 1fr; padding: 8rem 1.25rem 4rem; gap: 3rem; }
+    .hero h1 { font-size: clamp(3rem, 14vw, 5rem); }
+    .hero-image-wrap { max-width: 100%; justify-self: stretch; }
+    .hero-meta { grid-template-columns: 1fr; gap: 1.5rem; }
+    .hero-badge.top { left: 0.5rem; }
+    .hero-badge.bottom { right: 0.5rem; }
+
+    section { padding: 4rem 1.25rem; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .section-title { margin-left: 0; }
+
+    .intro-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .intro-side { position: static; }
+
+    .clients-list { grid-template-columns: repeat(2, 1fr); }
+
+    .project-row, .project-row.reverse { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+    .project-row.reverse .project-info { order: 1; }
+    .project-row.reverse .project-visual { order: 2; }
+
+    .case-study { padding: 4rem 1.25rem; }
+    .case-header { grid-template-columns: 1fr; gap: 2rem; }
+    .case-images.cols-2, .case-images.cols-3, .case-images.cols-4, .case-images.cols-5 { grid-template-columns: 1fr 1fr; }
+    .case-impact { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
+    .case-impact-stats { gap: 1rem; }
+
+    .services-grid { grid-template-columns: 1fr; }
+
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid::after { display: none; }
+    .process-step { border-bottom: 1px solid var(--line); }
+
+    .experience-row { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 0; }
+    .edu-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.5rem 0; }
+    .skills-tools { grid-template-columns: 1fr; gap: 2.5rem; }
+
+    footer { padding: 4rem 1.25rem 2rem; }
+    .footer-mega { margin-bottom: 2rem; }
+    .footer-row { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.75rem; text-align: center; margin-top: 3rem; }
+    .contact-value { font-size: 1.1rem; }
+  }
+
+  @media (max-width: 600px) {
+    .case-images.cols-3, .case-images.cols-4, .case-images.cols-5 { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-mark">Shehroz<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#experience">Experience</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">
+    <span class="dot"></span>
+    Get in touch
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <span class="hero-eyebrow"><span class="tag-dot"></span> Senior UI/UX Designer · Islamabad, PK</span>
+    <h1>
+      Crafting<br>
+      <span class="italic">digital</span> products<br>
+      that <span class="underline">feel right</span>.
+    </h1>
+    <div class="hero-meta">
+      <div class="hero-availability">
+        <span class="meta-label">Currently</span>
+        <span class="meta-value">Senior UI/UX Designer<br><span style="color:var(--ink-muted); font-weight: 400;">at Contour Software</span></span>
+      </div>
+      <p class="hero-tagline">
+        Six years of crafting intuitive, scalable web and mobile experiences across SaaS, fintech, telecom, and enterprise.
+      </p>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <div class="hero-badge top">
+      <div class="hero-badge-icon">✦</div>
+      <div class="hero-badge-text">
+        <strong>6+ years</strong>
+        <span>Designing products</span>
+      </div>
+    </div>
+    <div class="hero-badge bottom">
+      <div class="hero-badge-icon">⌘</div>
+      <div class="hero-badge-text">
+        <strong>Design systems</strong>
+        <span>Built &amp; governed</span>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/about/profile-square.jpg" alt="Shehroz Mughal">
+    </div>
+    <span class="hero-image-label">Shehroz Mughal · 2026</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Design Systems</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Enterprise UX</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Fintech</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Mobile First</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">AI-Powered Workflows</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">SaaS Platforms</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Design Systems</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Enterprise UX</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Fintech</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Mobile First</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">AI-Powered Workflows</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">SaaS Platforms</span>
+    <span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-num">01 / About</span>
+      <span class="section-label">A quick introduction</span>
+      <h2 class="section-title"><span class="italic">Hello</span>.</h2>
+    </div>
+
+    <div class="intro-layout">
+      <div class="intro-side fade-up">
+        <p class="intro-bigtext">
+          I'm a <span class="italic">senior product designer</span> based in Islamabad, working across the full stack of digital experiences — from enterprise platforms to consumer mobile apps.
+        </p>
+
+        <div class="intro-stats">
+          <div class="intro-stat">
+            <div class="stat-num">6<span class="accent-plus">+</span></div>
+            <div class="stat-desc">Years of experience</div>
+          </div>
+          <div class="intro-stat">
+            <div class="stat-num">15<span class="accent-plus">+</span></div>
+            <div class="stat-desc">Products shipped</div>
+          </div>
+          <div class="intro-stat">
+            <div class="stat-num">4</div>
+            <div class="stat-desc">Industries</div>
+          </div>
+          <div class="intro-stat">
+            <div class="stat-num">3</div>
+            <div class="stat-desc">Designers mentored</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-content fade-up">
+        <p class="intro-bigtext" style="margin-bottom: 2rem;">
+          I specialise in <span class="accent">user research, interaction design, and design systems</span> — simplifying complex workflows into clear, user-centred solutions while keeping design in lockstep with product and business goals.
+        </p>
+        <p class="intro-bigtext" style="font-size: clamp(1.15rem, 1.8vw, 1.5rem); color: var(--ink-muted);">
+          At Contour Software, I currently lead UI/UX across a portfolio of enterprise products — mentoring designers, maturing design systems, and embedding AI tools like Figma Make, Claude, and ChatGPT into the everyday design workflow to ship faster without losing craft.
+        </p>
+        <p class="intro-bigtext" style="font-size: clamp(1.15rem, 1.8vw, 1.5rem); color: var(--ink-muted); margin-top: 1.5rem;">
+          Before that, I redesigned Elixir's flagship CCM platform and shipped design across fintech, telecom, government, and enterprise sectors at Systems Limited.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="clients-strip">
+    <p class="clients-label">Trusted by teams at</p>
+    <div class="clients-list">
+      <div class="client-cell">Contour</div>
+      <div class="client-cell">Elixir</div>
+      <div class="client-cell">Vodafone</div>
+      <div class="client-cell">Trans Re</div>
+      <div class="client-cell">Sarmaaya</div>
+      <div class="client-cell">Telenor</div>
+      <div class="client-cell">RTA Dubai</div>
+      <div class="client-cell">FIFA WC 22</div>
+      <div class="client-cell">Systems Ltd</div>
+      <div class="client-cell">TRIPPS</div>
+      <div class="client-cell">iPay Qatar</div>
+      <div class="client-cell">Altura</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-num">02 / Work</span>
+      <span class="section-label">Selected case studies</span>
+      <h2 class="section-title">Selected <span class="italic">work</span>.</h2>
+    </div>
+
+    <div class="projects-list">
+
+      <!-- Project: DIS Mobile -->
+      <article class="project-row fade-up">
+        <div class="project-info">
+          <div class="project-meta-row">
+            <span>Contour Software</span>
+            <span class="dot"></span>
+            <span>Service Logistics</span>
+            <span class="dot"></span>
+            <span>2026</span>
+          </div>
+          <h3 class="project-title">DIS Mobile —<br><span class="italic">field technician</span> platform.</h3>
+          <p class="project-blurb">
+            A mobile platform that helps field technicians manage work orders, diagnostics, parts, timesheets, and customer sign-off in one guided workflow — online or offline.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Mobile UX</span>
+            <span class="project-tag">Enterprise Workflows</span>
+            <span class="project-tag">Light + Dark</span>
+            <span class="project-tag">Offline-first</span>
+          </div>
+          <a href="#case-dis" class="project-link">
+            View case study
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="project-visual">
+          <div class="visual-mobile-stack">
+            <div class="phone-frame back"><img src="images/dis/03-home-dark.png" alt="DIS dark mode"></div>
+            <div class="phone-frame front"><img src="images/dis/02-home-light.png" alt="DIS light mode"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project: Elixir Cloud -->
+      <article class="project-row reverse fade-up">
+        <div class="project-info">
+          <div class="project-meta-row">
+            <span>Elixir Technologies</span>
+            <span class="dot"></span>
+            <span>Enterprise SaaS</span>
+            <span class="dot"></span>
+            <span>2024 – 26</span>
+          </div>
+          <h3 class="project-title">Elixir Cloud —<br>design system &amp; <span class="italic">CCM platform</span>.</h3>
+          <p class="project-blurb">
+            Led the full redesign of Elixir's flagship Customer Communications Management platform. Built and governed the cross-product design system that powers it, and integrated generative AI to cut user effort by up to 30%.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Design System</span>
+            <span class="project-tag">SaaS</span>
+            <span class="project-tag">Generative AI</span>
+            <span class="project-tag">UX Strategy</span>
+          </div>
+          <a href="#case-elixir" class="project-link">
+            View case study
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="project-visual">
+          <div class="visual-web">
+            <img src="images/elixir/01-home.png" alt="Elixir Cloud home">
+          </div>
+        </div>
+      </article>
+
+      <!-- Project: Sarmaya -->
+      <article class="project-row fade-up">
+        <div class="project-info">
+          <div class="project-meta-row">
+            <span>Sarmaaya.pk</span>
+            <span class="dot"></span>
+            <span>Fintech / Mobile</span>
+            <span class="dot"></span>
+            <span>2022</span>
+          </div>
+          <h3 class="project-title">Sarmaaya.pk —<br><span class="italic">investment</span> made simple.</h3>
+          <p class="project-blurb">
+            UX and UI for a mutual-fund investment app focused on simplifying financial data, portfolio visibility, and decision-making for Pakistani investors.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Mobile UX</span>
+            <span class="project-tag">Data Viz</span>
+            <span class="project-tag">Fintech</span>
+            <span class="project-tag">Information Architecture</span>
+          </div>
+          <a href="#case-sarmaya" class="project-link">
+            View case study
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="project-visual">
+          <div class="visual-mobile-stack">
+            <div class="phone-frame back"><img src="images/sarmaya/03-market.png" alt="Sarmaya market"></div>
+            <div class="phone-frame front"><img src="images/sarmaya/02-dashboard.png" alt="Sarmaya dashboard"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project: Vodafone -->
+      <article class="project-row reverse fade-up">
+        <div class="project-info">
+          <div class="project-meta-row">
+            <span>Vodafone Qatar</span>
+            <span class="dot"></span>
+            <span>Telecom · 3 products</span>
+            <span class="dot"></span>
+            <span>2022 – 23</span>
+          </div>
+          <h3 class="project-title">Vodafone Qatar —<br>a <span class="italic">digital ecosystem</span>.</h3>
+          <p class="project-blurb">
+            Led design across three flagship Vodafone Qatar products: iPay (microfinance), My Vodafone (self-service), and the FIFA World Cup Qatar 2022 fan campaign.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Banking App</span>
+            <span class="project-tag">Self-service</span>
+            <span class="project-tag">Campaign</span>
+            <span class="project-tag">FIFA 2022</span>
+          </div>
+          <a href="#case-vodafone" class="project-link">
+            View case study
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="project-visual">
+          <div class="visual-mobile-stack">
+            <div class="phone-frame back"><img src="images/vodafone/12-fifa-dashboard.png" alt="FIFA fan dashboard"></div>
+            <div class="phone-frame front"><img src="images/vodafone/04-ipay-home.png" alt="iPay home"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project: Trans Re -->
+      <article class="project-row fade-up">
+        <div class="project-info">
+          <div class="project-meta-row">
+            <span>Trans Re / TRIPPS</span>
+            <span class="dot"></span>
+            <span>Reinsurance Platform</span>
+            <span class="dot"></span>
+            <span>2022</span>
+          </div>
+          <h3 class="project-title">Trans Re —<br><span class="italic">portfolio builder</span> for reinsurers.</h3>
+          <p class="project-blurb">
+            Designed the data-dense enterprise interfaces that power reinsurance portfolio planning at Trans Re. Built around clarity, hierarchy, and confident decision-making in high-stakes financial workflows.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Enterprise UX</span>
+            <span class="project-tag">Data-heavy UI</span>
+            <span class="project-tag">Reinsurance</span>
+            <span class="project-tag">Portfolio Management</span>
+          </div>
+          <a href="#case-transre" class="project-link">
+            View case study
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="project-visual">
+          <div class="visual-web">
+            <img src="images/transre/02-budgeting.png" alt="Trans Re portfolio builder">
+          </div>
+        </div>
+      </article>
+
+      <!-- Project: Loyalty -->
+      <article class="project-row reverse fade-up">
+        <div class="project-info">
+          <div class="project-meta-row">
+            <span>Systems Limited</span>
+            <span class="dot"></span>
+            <span>Indigenous Product</span>
+            <span class="dot"></span>
+            <span>2023</span>
+          </div>
+          <h3 class="project-title">Loyalty App —<br>employee <span class="italic">engagement</span>.</h3>
+          <p class="project-blurb">
+            End-to-end UX for an internal loyalty and recognition app — a Systems Limited indigenous product designed to celebrate employees and strengthen workplace culture through digital innovation.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Loyalty UX</span>
+            <span class="project-tag">Engagement</span>
+            <span class="project-tag">End-to-end</span>
+            <span class="project-tag">Internal Tool</span>
+          </div>
+          <a href="#case-loyalty" class="project-link">
+            View case study
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="project-visual">
+          <div class="visual-mobile-stack">
+            <div class="phone-frame back"><img src="images/loyalty/05-leaderboard.png" alt="Loyalty leaderboard"></div>
+            <div class="phone-frame front"><img src="images/loyalty/02-home.png" alt="Loyalty home"></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CASE STUDY 1: DIS MOBILE ─── -->
+<section id="case-dis" class="case-study">
+  <div class="case-container">
+    <div class="case-header fade-up">
+      <div>
+        <p class="case-eyebrow">Case Study · 01</p>
+        <h2 class="case-title">DIS Mobile —<br>the <span class="italic">technician's</span> workspace.</h2>
+      </div>
+      <div>
+        <p class="case-desc">
+          The DIS Service Logistics mobile app enables field technicians to manage their daily service operations from start to finish. It centralizes work order execution, equipment diagnostics, parts and labor logging, timesheet management, and customer sign-off into a single, guided workflow — supporting both online and offline use so technicians can keep working in low-connectivity environments while maintaining accurate operational records that sync back to dealership systems.
+        </p>
+        <div class="case-meta-grid">
+          <div class="case-meta"><span class="case-meta-label">Client</span><span class="case-meta-value">Contour Software</span></div>
+          <div class="case-meta"><span class="case-meta-label">Role</span><span class="case-meta-value">Lead UI/UX Designer</span></div>
+          <div class="case-meta"><span class="case-meta-label">Industry</span><span class="case-meta-value">Field Service · Enterprise</span></div>
+          <div class="case-meta"><span class="case-meta-label">Year</span><span class="case-meta-value">2026 — present</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-images cols-5 fade-up">
+      <div class="image-frame mobile"><img src="images/dis/01-login.png" alt="Login"></div>
+      <div class="image-frame mobile"><img src="images/dis/02-home-light.png" alt="Home (light)"></div>
+      <div class="image-frame mobile"><img src="images/dis/03-home-dark.png" alt="Home (dark)"></div>
+      <div class="image-frame mobile"><img src="images/dis/04-wo-detail.png" alt="Work order detail"></div>
+      <div class="image-frame mobile"><img src="images/dis/05-timesheet.png" alt="Timesheet reports"></div>
+    </div>
+
+    <div class="case-impact fade-up">
+      <div>
+        <p class="case-impact-eyebrow">Outcome</p>
+        <p class="case-impact-quote">
+          A <span class="accent">guided, offline-capable</span> workflow that meets technicians where they actually work — in trucks, on factory floors, far from a desk.
+        </p>
+      </div>
+      <div class="case-impact-stats">
+        <div>
+          <div class="impact-stat-num">2 themes</div>
+          <div class="impact-stat-label">Light + dark UI</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">100%</div>
+          <div class="impact-stat-label">Offline-capable</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">End-to-end</div>
+          <div class="impact-stat-label">Single workflow</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CASE STUDY 2: ELIXIR ─── -->
+<section id="case-elixir" class="case-study alt">
+  <div class="case-container">
+    <div class="case-header fade-up">
+      <div>
+        <p class="case-eyebrow">Case Study · 02</p>
+        <h2 class="case-title">Elixir Cloud —<br>rethinking <span class="italic">enterprise CCM</span>.</h2>
+      </div>
+      <div>
+        <p class="case-desc">
+          Spearheaded the redesign of Elixir's flagship Customer Communications Management platform — transforming a complex legacy product into a modern, intuitive solution adopted by enterprise clients worldwide. Built and governed the cross-product design system that became the foundation of every screen, and integrated generative AI to automate large portions of the design workflow.
+        </p>
+        <div class="case-meta-grid">
+          <div class="case-meta"><span class="case-meta-label">Client</span><span class="case-meta-value">Elixir Technologies</span></div>
+          <div class="case-meta"><span class="case-meta-label">Role</span><span class="case-meta-value">UI/UX Design Engineer</span></div>
+          <div class="case-meta"><span class="case-meta-label">Industry</span><span class="case-meta-value">SaaS · Enterprise CCM</span></div>
+          <div class="case-meta"><span class="case-meta-label">Year</span><span class="case-meta-value">2024 — 2026</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-images cols-1 fade-up">
+      <div class="image-frame web"><img src="images/elixir/01-home.png" alt="Elixir Cloud home dashboard"></div>
+    </div>
+
+    <div class="case-sub-section fade-up">
+      <p class="case-sub-eyebrow">The Document Designer</p>
+      <h3 class="case-sub-title">Rethinking <span class="italic">in-place editing</span>.</h3>
+      <p class="case-sub-desc">
+        A new document designer that lets enterprise teams build customer communications inline — with contextual inline toolbars, page hierarchy management, and asset libraries — without ever leaving the canvas.
+      </p>
+      <div class="case-images cols-1">
+        <div class="image-frame web"><img src="images/elixir/02-designer.png" alt="Elixir document designer"></div>
+      </div>
+    </div>
+
+    <div class="case-impact fade-up">
+      <div>
+        <p class="case-impact-eyebrow">Measurable impact</p>
+        <p class="case-impact-quote">
+          A modern, intuitive platform now used by <span class="accent">enterprise clients worldwide</span> — with generative AI cutting user effort by up to 30%.
+        </p>
+      </div>
+      <div class="case-impact-stats">
+        <div>
+          <div class="impact-stat-num">30%</div>
+          <div class="impact-stat-label">Reduction in user effort</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">Worldwide</div>
+          <div class="impact-stat-label">Enterprise adoption</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">1 system</div>
+          <div class="impact-stat-label">Unified design system</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-sub-section fade-up">
+      <p class="case-sub-eyebrow">Design System</p>
+      <h3 class="case-sub-title">A <span class="italic">governed</span>, cross-product system.</h3>
+      <p class="case-sub-desc">
+        Built and documented from the ground up — components, tokens, colour ramps, form patterns, button hierarchies, and grid systems — adopted across every Elixir product and managed through a governance model that scales with the engineering team.
+      </p>
+      <div class="case-images cols-1">
+        <div class="image-frame web"><img src="images/elixir/03-system.png" alt="Elixir design system overview"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CASE STUDY 3: SARMAYA ─── -->
+<section id="case-sarmaya" class="case-study">
+  <div class="case-container">
+    <div class="case-header fade-up">
+      <div>
+        <p class="case-eyebrow">Case Study · 03</p>
+        <h2 class="case-title">Sarmaaya.pk —<br><span class="italic">investing</span>, demystified.</h2>
+      </div>
+      <div>
+        <p class="case-desc">
+          Sarmaaya is a Pakistani mutual-fund investment app that translates dense financial data into clear, confident decisions. I designed the UX and UI from onboarding through portfolio management — focusing on hierarchy, scannable data presentation, and a calm visual language that makes investing feel approachable rather than intimidating.
+        </p>
+        <div class="case-meta-grid">
+          <div class="case-meta"><span class="case-meta-label">Client</span><span class="case-meta-value">Sarmaaya.pk</span></div>
+          <div class="case-meta"><span class="case-meta-label">Role</span><span class="case-meta-value">Product Designer</span></div>
+          <div class="case-meta"><span class="case-meta-label">Industry</span><span class="case-meta-value">Fintech · Investments</span></div>
+          <div class="case-meta"><span class="case-meta-label">Year</span><span class="case-meta-value">2022 — 2023</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-images cols-4 fade-up">
+      <div class="image-frame mobile"><img src="images/sarmaya/01-login.png" alt="Login"></div>
+      <div class="image-frame mobile"><img src="images/sarmaya/02-dashboard.png" alt="Dashboard"></div>
+      <div class="image-frame mobile"><img src="images/sarmaya/03-market.png" alt="Market"></div>
+      <div class="image-frame mobile"><img src="images/sarmaya/04-fund.png" alt="Fund detail"></div>
+    </div>
+
+    <div class="case-impact fade-up">
+      <div>
+        <p class="case-impact-eyebrow">Outcome</p>
+        <p class="case-impact-quote">
+          Improved <span class="accent">financial accessibility</span> and user adoption by giving first-time investors a clear, trustworthy way in.
+        </p>
+      </div>
+      <div class="case-impact-stats">
+        <div>
+          <div class="impact-stat-num">Mobile-first</div>
+          <div class="impact-stat-label">Native experience</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">Data viz</div>
+          <div class="impact-stat-label">Portfolio insights</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">Calm UX</div>
+          <div class="impact-stat-label">Beginner-friendly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CASE STUDY 4: VODAFONE ─── -->
+<section id="case-vodafone" class="case-study alt">
+  <div class="case-container">
+    <div class="case-header fade-up">
+      <div>
+        <p class="case-eyebrow">Case Study · 04</p>
+        <h2 class="case-title">Vodafone Qatar —<br>three <span class="italic">flagship</span> products.</h2>
+      </div>
+      <div>
+        <p class="case-desc">
+          Three connected products under the Vodafone Qatar umbrella, each with its own audience and aesthetic. I led design across all three — from microfinance banking flows to self-service journeys to a full-blown fan campaign for the FIFA World Cup Qatar 2022. The challenge: maintaining brand coherence while letting each product speak its own language.
+        </p>
+        <div class="case-meta-grid">
+          <div class="case-meta"><span class="case-meta-label">Client</span><span class="case-meta-value">Vodafone Qatar</span></div>
+          <div class="case-meta"><span class="case-meta-label">Role</span><span class="case-meta-value">Product Designer</span></div>
+          <div class="case-meta"><span class="case-meta-label">Products</span><span class="case-meta-value">iPay · MyVodafone · FIFA WC '22</span></div>
+          <div class="case-meta"><span class="case-meta-label">Year</span><span class="case-meta-value">2022 — 2023</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- iPay -->
+    <div class="case-sub-section fade-up" style="border-top: none; padding-top: 0; margin-top: 0;">
+      <p class="case-sub-eyebrow">01 — iPay by Vodafone</p>
+      <h3 class="case-sub-title">A <span class="italic">microfinance</span> banking app.</h3>
+      <p class="case-sub-desc">
+        Designed iPay's customer experience end-to-end — from the home dashboard with international transfers, recharges, and wallet-to-wallet flows, to detailed transaction states (success, failed, and contextual support). The product had to feel as trustworthy as a bank while being as fast as a digital wallet.
+      </p>
+      <div class="case-images cols-4">
+        <div class="image-frame mobile"><img src="images/vodafone/04-ipay-home.png" alt="iPay home"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/01-ipay-profile.png" alt="iPay profile"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/02-ipay-success.png" alt="Transaction success"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/03-ipay-failed.png" alt="Transaction failed"></div>
+      </div>
+    </div>
+
+    <!-- My Vodafone App -->
+    <div class="case-sub-section fade-up">
+      <p class="case-sub-eyebrow">02 — My Vodafone App</p>
+      <h3 class="case-sub-title">Self-service, <span class="italic">end-to-end</span>.</h3>
+      <p class="case-sub-desc">
+        An all-in-one customer self-service app — from onboarding new SIMs and managing roaming passport packs, to browsing and buying the latest devices through the in-app eShop. Every flow optimised for clarity, speed, and reducing the need for customer support contact.
+      </p>
+      <div class="case-images cols-4">
+        <div class="image-frame mobile"><img src="images/vodafone/08-mva-welcome.png" alt="Welcome onboarding"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/05-mva-store.png" alt="eShop store"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/06-mva-product.png" alt="Product detail"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/07-mva-roaming.png" alt="Roaming passport"></div>
+      </div>
+    </div>
+
+    <!-- FIFA -->
+    <div class="case-sub-section fade-up">
+      <p class="case-sub-eyebrow">03 — FIFA World Cup Qatar 2022</p>
+      <h3 class="case-sub-title">Never miss a <span class="italic">moment</span>.</h3>
+      <p class="case-sub-desc">
+        Design leadership for Vodafone Qatar's official FIFA World Cup 2022 fan campaign — including the "Together for Football" hub, fan kit account experience, stadium and event highlights, and partner offers. A bold, energetic visual language built to celebrate the tournament while still feeling native to MyVodafone.
+      </p>
+      <div class="case-images cols-4">
+        <div class="image-frame mobile"><img src="images/vodafone/09-fifa-hero.png" alt="Never miss a moment"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/12-fifa-dashboard.png" alt="Together for football"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/11-fifa-account.png" alt="Fan kit account"></div>
+        <div class="image-frame mobile"><img src="images/vodafone/10-fifa-iphone.png" alt="iPhone promo"></div>
+      </div>
+    </div>
+
+    <div class="case-impact fade-up">
+      <div>
+        <p class="case-impact-eyebrow">Outcome</p>
+        <p class="case-impact-quote">
+          Higher engagement and <span class="accent">streamlined customer journeys</span> across three connected products serving Qatar's largest telecom audience.
+        </p>
+      </div>
+      <div class="case-impact-stats">
+        <div>
+          <div class="impact-stat-num">3 products</div>
+          <div class="impact-stat-label">Connected ecosystem</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">FIFA '22</div>
+          <div class="impact-stat-label">Tournament-grade campaign</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">Qatar-wide</div>
+          <div class="impact-stat-label">National audience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CASE STUDY 5: TRANS RE ─── -->
+<section id="case-transre" class="case-study">
+  <div class="case-container">
+    <div class="case-header fade-up">
+      <div>
+        <p class="case-eyebrow">Case Study · 05</p>
+        <h2 class="case-title">Trans Re —<br><span class="italic">portfolio</span> builder.</h2>
+      </div>
+      <div>
+        <p class="case-desc">
+          A reinsurance portfolio management platform powered by TRIPPS — built for analysts and underwriters working with extreme data density. The design challenge was making complex hierarchical data (continents → branches → segments → programs → layers) scannable and actionable without flattening the underlying complexity. Every interaction is optimised for confident, data-driven decision-making.
+        </p>
+        <div class="case-meta-grid">
+          <div class="case-meta"><span class="case-meta-label">Client</span><span class="case-meta-value">Trans Re / TRIPPS</span></div>
+          <div class="case-meta"><span class="case-meta-label">Role</span><span class="case-meta-value">Product Designer</span></div>
+          <div class="case-meta"><span class="case-meta-label">Industry</span><span class="case-meta-value">Reinsurance · Enterprise</span></div>
+          <div class="case-meta"><span class="case-meta-label">Year</span><span class="case-meta-value">2022</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-images cols-1 fade-up">
+      <div class="image-frame web"><img src="images/transre/02-budgeting.png" alt="Proforma budgeting"></div>
+    </div>
+
+    <div class="case-sub-section fade-up">
+      <p class="case-sub-eyebrow">Result Analysis</p>
+      <h3 class="case-sub-title">Comparing <span class="italic">scenarios</span> at a glance.</h3>
+      <p class="case-sub-desc">
+        Hierarchical comparison tables paired with PML and Tvar charts let underwriters benchmark proforma scenarios against official inforced portfolios — across regions, perils, and return periods — without losing the trail back to the underlying programs.
+      </p>
+      <div class="case-images cols-1">
+        <div class="image-frame web"><img src="images/transre/01-result-analysis.png" alt="Result analysis"></div>
+      </div>
+    </div>
+
+    <div class="case-sub-section fade-up">
+      <p class="case-sub-eyebrow">Deal Bank</p>
+      <h3 class="case-sub-title">Configurable <span class="italic">KPIs</span>, configurable views.</h3>
+      <p class="case-sub-desc">
+        The deal bank lets every fund team decide which metrics matter to them — Limit/Capacity, Aggregate, Premium, PML, TVaR, ROI, margin — and rebuild the table around them. A side-panel configurator keeps the customisation explicit and reversible.
+      </p>
+      <div class="case-images cols-2">
+        <div class="image-frame web"><img src="images/transre/04-deal-bank.png" alt="Deal bank"></div>
+        <div class="image-frame web"><img src="images/transre/03-deal-bank-kpi.png" alt="Configure KPIs"></div>
+      </div>
+    </div>
+
+    <div class="case-impact fade-up">
+      <div>
+        <p class="case-impact-eyebrow">The outcome</p>
+        <p class="case-impact-quote">
+          A reinsurance platform where <span class="accent">data density becomes clarity</span> — and underwriters move from hesitation to decision faster.
+        </p>
+      </div>
+      <div class="case-impact-stats">
+        <div>
+          <div class="impact-stat-num">Data-dense</div>
+          <div class="impact-stat-label">High-info displays</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">Configurable</div>
+          <div class="impact-stat-label">KPIs per team</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">Enterprise</div>
+          <div class="impact-stat-label">Underwriter-grade</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CASE STUDY 6: LOYALTY ─── -->
+<section id="case-loyalty" class="case-study alt">
+  <div class="case-container">
+    <div class="case-header fade-up">
+      <div>
+        <p class="case-eyebrow">Case Study · 06</p>
+        <h2 class="case-title">Loyalty App —<br>recognition, <span class="italic">redesigned</span>.</h2>
+      </div>
+      <div>
+        <p class="case-desc">
+          Systems Limited's internal employee loyalty and recognition app — designed end-to-end as part of the company's indigenous products initiative. Employees earn points for contributions, redeem them with real-world partners (KFC, McDonald's, Khaadi, Nike, Tim Hortons), and compete on leaderboards. A digital layer over the everyday culture of appreciation.
+        </p>
+        <div class="case-meta-grid">
+          <div class="case-meta"><span class="case-meta-label">Client</span><span class="case-meta-value">Systems Limited</span></div>
+          <div class="case-meta"><span class="case-meta-label">Role</span><span class="case-meta-value">Product Designer</span></div>
+          <div class="case-meta"><span class="case-meta-label">Industry</span><span class="case-meta-value">Internal Product · HR Tech</span></div>
+          <div class="case-meta"><span class="case-meta-label">Year</span><span class="case-meta-value">2023</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-images cols-5 fade-up">
+      <div class="image-frame mobile"><img src="images/loyalty/01-onboarding.png" alt="Onboarding"></div>
+      <div class="image-frame mobile"><img src="images/loyalty/02-home.png" alt="Home"></div>
+      <div class="image-frame mobile"><img src="images/loyalty/03-redeem.png" alt="Redeem voucher"></div>
+      <div class="image-frame mobile"><img src="images/loyalty/04-success.png" alt="Success state"></div>
+      <div class="image-frame mobile"><img src="images/loyalty/05-leaderboard.png" alt="Leaderboard"></div>
+    </div>
+
+    <div class="case-impact fade-up">
+      <div>
+        <p class="case-impact-eyebrow">Outcome</p>
+        <p class="case-impact-quote">
+          A complete <span class="accent">recognition ecosystem</span> that turned the company's culture of appreciation into a tangible, daily product.
+        </p>
+      </div>
+      <div class="case-impact-stats">
+        <div>
+          <div class="impact-stat-num">End-to-end</div>
+          <div class="impact-stat-label">Full product ownership</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">Multi-partner</div>
+          <div class="impact-stat-label">Real-world rewards</div>
+        </div>
+        <div>
+          <div class="impact-stat-num">Internal</div>
+          <div class="impact-stat-label">Systems Ltd. product</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-num">03 / Services</span>
+      <span class="section-label">What I do, day to day</span>
+      <h2 class="section-title">How I <span class="italic">help</span>.</h2>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card fade-up">
+        <p class="service-number">Service 01</p>
+        <h3 class="service-title"><span class="italic">Product</span> design, end-to-end.</h3>
+        <p class="service-desc">
+          From research and problem framing through wireframes, prototyping, and high-fidelity delivery. I lead UX strategy across web and mobile, working closely with product and engineering to ship.
+        </p>
+        <ul class="service-deliverables">
+          <li>UX strategy</li>
+          <li>User research</li>
+          <li>IA &amp; flows</li>
+          <li>Prototypes</li>
+          <li>High-fi UI</li>
+        </ul>
+      </article>
+
+      <article class="service-card fade-up">
+        <p class="service-number">Service 02</p>
+        <h3 class="service-title">Design <span class="italic">systems</span> at scale.</h3>
+        <p class="service-desc">
+          Building, scaling, and governing design systems in large organizations. Token architecture, component libraries, documentation, and the governance practices that keep them alive.
+        </p>
+        <ul class="service-deliverables">
+          <li>Token systems</li>
+          <li>Component libraries</li>
+          <li>Documentation</li>
+          <li>Governance</li>
+          <li>Adoption strategy</li>
+        </ul>
+      </article>
+
+      <article class="service-card fade-up">
+        <p class="service-number">Service 03</p>
+        <h3 class="service-title">Enterprise &amp; <span class="italic">data-heavy</span> UX.</h3>
+        <p class="service-desc">
+          Specialised in dense, complex interfaces — CRMs, reinsurance platforms, field-service tools, dashboards. Turning operational complexity into scannable, actionable workflows.
+        </p>
+        <ul class="service-deliverables">
+          <li>Data tables</li>
+          <li>Dashboards</li>
+          <li>Complex forms</li>
+          <li>Telemetry UX</li>
+          <li>Workflow design</li>
+        </ul>
+      </article>
+
+      <article class="service-card fade-up">
+        <p class="service-number">Service 04</p>
+        <h3 class="service-title">AI in the <span class="italic">design</span> workflow.</h3>
+        <p class="service-desc">
+          Embedding AI tools (Figma Make, Claude, ChatGPT, Google Stitch) into everyday design — accelerating ideation, prototyping, documentation, and exploration without compromising craft.
+        </p>
+        <ul class="service-deliverables">
+          <li>AI-assisted ideation</li>
+          <li>Rapid prototyping</li>
+          <li>Auto-documentation</li>
+          <li>Workflow tooling</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESS ─── -->
+<section id="process">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-num">04 / Process</span>
+      <span class="section-label">How I work</span>
+      <h2 class="section-title">The <span class="italic">process</span>.</h2>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step fade-up">
+        <span class="process-num">01<span class="accent">.</span></span>
+        <h3 class="process-step-title">Discover</h3>
+        <p class="process-step-desc">User research, contextual inquiry, stakeholder workshops. I start by understanding the actual problem, not just the brief.</p>
+      </div>
+      <div class="process-step fade-up">
+        <span class="process-num">02<span class="accent">.</span></span>
+        <h3 class="process-step-title">Frame</h3>
+        <p class="process-step-desc">Information architecture, user flows, and problem framing. Aligning business goals, user needs, and technical constraints before sketching a pixel.</p>
+      </div>
+      <div class="process-step fade-up">
+        <span class="process-num">03<span class="accent">.</span></span>
+        <h3 class="process-step-title">Design</h3>
+        <p class="process-step-desc">Wireframes, prototypes, high-fidelity UI. Iterating tightly with product and engineering — and increasingly with AI tools to accelerate exploration.</p>
+      </div>
+      <div class="process-step fade-up">
+        <span class="process-num">04<span class="accent">.</span></span>
+        <h3 class="process-step-title">Validate &amp; Ship</h3>
+        <p class="process-step-desc">Usability testing, developer handoff, design QA. Followed by structured audits and feedback loops to keep what shipped honest to what was designed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE / TIMELINE ─── -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-num">05 / Experience</span>
+      <span class="section-label">Where I've worked</span>
+      <h2 class="section-title">A <span class="italic">brief</span> CV.</h2>
+    </div>
+
+    <div class="experience-list">
+
+      <article class="experience-row fade-up">
+        <div class="experience-period"><span class="current">Feb 2026 — Present</span></div>
+        <div>
+          <h3 class="experience-role">Senior UI/UX Designer<br><span class="italic">at Contour Software</span></h3>
+          <p class="experience-company">DIS Perseus Division · Islamabad</p>
+        </div>
+        <div>
+          <p class="experience-desc">
+            Leading UI/UX across a portfolio of enterprise products — Service Logistics mobile platform, Target CRM suite (6 web and mobile apps), and Altura initiatives. Combining hands-on product design with leadership: mentoring designers, maturing design systems, and standardising UX practices to deliver consistent, scalable experiences across platforms.
+          </p>
+          <div class="experience-tags">
+            <span>Design Leadership</span>
+            <span>Design Systems</span>
+            <span>Enterprise UX</span>
+            <span>AI Workflows</span>
+            <span>Mentorship</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="experience-row fade-up">
+        <div class="experience-period">Feb 2024 — Feb 2026</div>
+        <div>
+          <h3 class="experience-role">UI/UX Design Engineer<br><span class="italic">at Elixir Technologies</span></h3>
+          <p class="experience-company">Islamabad</p>
+        </div>
+        <div>
+          <p class="experience-desc">
+            Spearheaded the redesign of Elixir's flagship CCM platform — transforming a complex legacy product into a modern, intuitive solution. Integrated generative AI capabilities that cut user effort by up to 30% and drove faster adoption. Built and governed the cross-product design system.
+          </p>
+          <div class="experience-tags">
+            <span>SaaS Redesign</span>
+            <span>CCM Platform</span>
+            <span>Generative AI</span>
+            <span>Design System</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="experience-row fade-up">
+        <div class="experience-period">Aug 2021 — Feb 2024</div>
+        <div>
+          <h3 class="experience-role">Junior Consultant in Design<br><span class="italic">at Systems Limited</span></h3>
+          <p class="experience-company">Islamabad</p>
+        </div>
+        <div>
+          <p class="experience-desc">
+            Contributed to design across fintech, telecom, government, and enterprise sectors. Worked on large-scale CRM platforms (Trans Re, Digi Telenor Malaysia), fintech apps (Sarmaaya.pk, iPay Qatar), Vodafone Qatar's MyVodafone &amp; FIFA WC 2022 campaign, Dubai RTA service apps, and Systems Limited's internal Loyalty product.
+          </p>
+          <div class="experience-tags">
+            <span>Fintech</span>
+            <span>Telecom</span>
+            <span>Government</span>
+            <span>CRM</span>
+            <span>End-to-end</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Skills & Tools -->
+    <div class="skills-tools fade-up">
+      <div>
+        <p class="st-label">Core Skills</p>
+        <div class="st-list">
+          <span>User Research</span>
+          <span>Contextual Inquiry</span>
+          <span>Usability Testing</span>
+          <span>Information Architecture</span>
+          <span>Interaction Design</span>
+          <span>Wireframing</span>
+          <span>Prototyping</span>
+          <span>User Flow</span>
+          <span>Accessibility (WCAG)</span>
+          <span>Design Thinking</span>
+          <span>Problem Framing</span>
+          <span>Stakeholder Workshops</span>
+          <span>Developer Handoff</span>
+          <span>Visual Design</span>
+          <span>Component Libraries</span>
+          <span>Design Tokens</span>
+          <span>Pattern Standardization</span>
+        </div>
+      </div>
+      <div>
+        <p class="st-label">Tools</p>
+        <div class="st-list">
+          <span>Figma</span>
+          <span>FigJam</span>
+          <span>Figma Make</span>
+          <span>Sketch</span>
+          <span>Adobe Creative Suite</span>
+          <span>Miro</span>
+          <span>Google Stitch</span>
+          <span>Claude</span>
+          <span>ChatGPT</span>
+          <span>Canva</span>
+          <span>Webflow</span>
+          <span>Framer</span>
+        </div>
+
+        <p class="st-label" style="margin-top: 2.5rem;">Education</p>
+        <div class="edu-row" style="border-top: 1px solid var(--line);">
+          <div class="experience-period">2017 — 2021</div>
+          <h4 class="edu-title">BSc Computer Science</h4>
+          <p class="edu-desc">National University of Computer and Emerging Sciences</p>
+        </div>
+
+        <p class="st-label" style="margin-top: 2rem;">Certifications</p>
+        <div class="edu-row" style="border-top: 1px solid var(--line);">
+          <div class="experience-period">LinkedIn</div>
+          <h4 class="edu-title">Using AI in the UX Design Process</h4>
+          <p class="edu-desc"></p>
+        </div>
+        <div class="edu-row">
+          <div class="experience-period">IxDF</div>
+          <h4 class="edu-title">Perception &amp; Memory in HCI and UX</h4>
+          <p class="edu-desc">Interaction Design Foundation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER / CONTACT ─── -->
+<footer id="contact">
+  <div class="footer-container">
+    <h2 class="footer-mega">Let's<br><span class="italic">make</span> something<br>remarkable.</h2>
+
+    <div class="footer-row">
+      <p class="footer-intro">
+        Open to senior design roles, consulting engagements, and conversations about design systems, enterprise UX, or AI-augmented workflows.
+      </p>
+
+      <div class="contact-list">
+        <a class="contact-row" href="mailto:shehrozmughal70@gmail.com">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">shehrozmughal70@gmail.com</span>
+          <span class="contact-arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+        <a class="contact-row" href="https://www.linkedin.com/in/shehroz-mughal-46529b160" target="_blank" rel="noopener">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">/shehroz-mughal</span>
+          <span class="contact-arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+        <a class="contact-row" href="https://www.behance.net/shehrozmughal" target="_blank" rel="noopener">
+          <span class="contact-label">Behance</span>
+          <span class="contact-value">/shehrozmughal</span>
+          <span class="contact-arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+        <a class="contact-row" href="tel:+923331310807">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">+92 333 1310807</span>
+          <span class="contact-arrow">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Shehroz Mughal · Islamabad, Pakistan</p>
+      <p class="footer-credit">Crafted with intention.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Intersection observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
